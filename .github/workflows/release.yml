@@ -1,0 +1,114 @@
+name: Release
+
+# Triggered by pushing a semantic version tag:  git tag v1.0.0 && git push origin v1.0.0
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write   # create GitHub Release + upload assets
+  id-token: write   # npm provenance (optional, used when supported)
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, test & publish to npm
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Resolve npm token from repository secrets
+        id: token
+        env:
+          # Accept either the conventional NPM_TOKEN or a user-provided NPM_TOKENS.
+          TOKEN_PRIMARY: ${{ secrets.NPM_TOKEN }}
+          TOKEN_ALT: ${{ secrets.NPM_TOKENS }}
+        run: |
+          TOKEN="${TOKEN_PRIMARY:-$TOKEN_ALT}"
+          if [ -z "$TOKEN" ]; then
+            echo "::error::No npm token found. Add an NPM_TOKEN (or NPM_TOKENS) repository secret at Settings → Secrets and variables → Actions → New repository secret."
+            exit 1
+          fi
+          # Mask and export for subsequent steps.
+          echo "::add-mask::$TOKEN"
+          echo "NODE_AUTH_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+
+      - name: Checkout (full history for tags)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org/
+          cache: npm
+
+      - name: Validate tag matches all package versions
+        run: node scripts/check-versions.mjs "${GITHUB_REF_NAME}"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build libraries
+        run: npm run build:libs
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build demos (ensure release tree is green)
+        run: npm run build:demos
+
+      - name: Pack Chrome extension
+        run: node scripts/pack-extension.mjs
+
+      - name: Publish packages to npm (idempotent)
+        run: node scripts/publish-packages.mjs
+
+      - name: Generate release notes body
+        id: notes
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          {
+            echo "body<<EOF"
+            echo "## Tether Mail ${GITHUB_REF_NAME}"
+            echo ""
+            echo "### npm packages"
+            echo ""
+            echo "- \`tether-mail-core@${VERSION}\` — 框架无关邮件渲染引擎"
+            echo "- \`tether-mail-react@${VERSION}\` — React 适配"
+            echo "- \`tether-mail-vue@${VERSION}\` — Vue 3 适配"
+            echo "- \`tether-mail-plugin-ecommerce@${VERSION}\` — 电商插件"
+            echo "- \`tether-mail@${VERSION}\` — 聚合包（含扩展与全部产物）"
+            echo ""
+            echo "\`\`\`bash"
+            echo "npm install tether-mail-core"
+            echo "# 或按需安装框架适配"
+            echo "npm install tether-mail-react tether-mail-core"
+            echo "npm install tether-mail-vue tether-mail-core"
+            echo "\`\`\`"
+            echo ""
+            echo "### Chrome 扩展"
+            echo "下载下方 \`tether-mail-extension-v${VERSION}.zip\`，解压后在 \`chrome://extensions\` 开启开发者模式并“加载已解压的扩展程序”。"
+            echo ""
+            echo "### 完整变更"
+            echo "见 [CHANGELOG](https://github.com/${{ github.repository }}/commits/${GITHUB_REF_NAME})。"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Tether Mail ${{ github.ref_name }}
+          body: ${{ steps.notes.outputs.body }}
+          draft: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: dist-assets/*.zip
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
