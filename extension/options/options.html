@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MailForge · 品牌设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="logo">M</div>
+      <div>
+        <h1>MailForge 品牌设置</h1>
+        <p>这些信息会作为默认变量注入每一封从 Gmail 插入的邮件模板。设置通过 chrome.storage.sync 在你的 Chrome 配置间同步。</p>
+      </div>
+    </header>
+
+    <form id="form" class="card">
+      <label class="field">
+        <span class="label">默认品牌名称 <em>*</em></span>
+        <input id="brandName" type="text" maxlength="40" placeholder="例如：Acme 商店" required />
+        <small>用于模板页头、页脚与 {{brand_name}} 变量。</small>
+      </label>
+
+      <label class="field">
+        <span class="label">默认收件人称呼</span>
+        <input id="defaultUserName" type="text" maxlength="30" placeholder="例如：小明（留空时模板使用「朋友」）" />
+        <small>对应 {{user_name}} 变量；每次插入前仍可在面板中临时修改。</small>
+      </label>
+
+      <label class="field">
+        <span class="label">收藏 / 默认选中模板</span>
+        <select id="favoriteTemplate"></select>
+        <small>打开 MailForge 面板时默认选中的模板，包含电商插件模板。</small>
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="primary">保存设置</button>
+        <button type="button" id="reset" class="ghost">恢复默认</button>
+        <span id="savedTip" class="saved-tip">✓ 已保存</span>
+      </div>
+    </form>
+
+    <section class="card info">
+      <h2>如何在 Gmail 中使用</h2>
+      <ol>
+        <li>打开 <a href="https://mail.google.com/mail/u/0/#inbox" target="_blank" rel="noreferrer">Gmail</a>，点击左上角「撰写」。</li>
+        <li>撰写窗口右下角会出现 MailForge 的 <b>M</b> 悬浮按钮；点击它（或点工具栏扩展图标 →「在 Gmail 中打开模板面板」）。</li>
+        <li>左侧选择模板，中间填写变量并实时预览，点击「插入到邮件」即可写入正文；主题行会在模板提供时自动填充。</li>
+        <li>插入后仍可在 Gmail 中继续编辑；模板是纯内联样式 HTML，收件人在 Outlook / Gmail / Apple Mail 等客户端均可正常查看。</li>
+      </ol>
+      <p class="note">提示：扩展安装或更新后，已经打开的 Gmail 标签页需要刷新一次，content script 才会生效。</p>
+    </section>
+
+    <footer>MailForge v1.0.0 · 框架无关的精美邮件模板引擎 · MIT License</footer>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

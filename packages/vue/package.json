@@ -1,0 +1,33 @@
+{
+  "name": "@mailforge/vue",
+  "version": "1.0.0",
+  "description": "MailForge Vue 3 适配：MailEmail / MailBlock 组件、插件安装与 SSR renderEmail",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist"],
+  "license": "MIT",
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  },
+  "dependencies": {
+    "@mailforge/core": "*"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vue": "^3.5.13"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --sourcemap --external vue",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch"
+  }
+}

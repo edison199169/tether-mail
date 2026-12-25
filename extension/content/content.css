@@ -1,0 +1,13 @@
+/* MailForge content script 轻量样式。
+ * 面板本体渲染在 Shadow DOM 中（见 content.js 的 PANEL_CSS），
+ * 这里仅保证宿主元素不被 Gmail 页面样式影响、且不占用布局空间。 */
+#mailforge-root {
+  all: initial !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  z-index: 2147483647 !important;
+  overflow: visible !important;
+}

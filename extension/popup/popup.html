@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MailForge</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="mf-top">
+    <div class="mf-logo">M</div>
+    <div>
+      <h1>MailForge</h1>
+      <p>精美邮件模板 · Gmail 助手</p>
+    </div>
+    <span id="statusDot" class="dot" title="检测中"></span>
+  </header>
+
+  <main>
+    <p id="statusText" class="status">正在检测 Gmail 标签页…</p>
+
+    <button id="openPanel" class="primary" disabled>
+      <span class="btn-ico">✉</span> 在 Gmail 中打开模板面板
+    </button>
+
+    <div class="grid2">
+      <button id="openGmail" class="ghost">打开 Gmail</button>
+      <button id="openOptions" class="ghost">⚙ 品牌设置</button>
+    </div>
+
+    <div class="tips">
+      <h2>使用步骤</h2>
+      <ol>
+        <li>打开 Gmail，点击「撰写」</li>
+        <li>点击右下角 <b>M</b> 悬浮按钮，或上方按钮</li>
+        <li>挑选模板、修改变量，一键插入邮件正文</li>
+      </ol>
+    </div>
+  </main>
+
+  <footer>
+    <span>v1.0.0</span>
+    <a id="helpLink" href="https://github.com/" target="_blank" rel="noreferrer">使用文档</a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

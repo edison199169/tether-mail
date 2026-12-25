@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "MailForge · 精美邮件模板助手",
+  "version": "1.0.0",
+  "description": "在 Gmail 撰写窗口一键插入可自定义的精美 HTML 邮件模板：8 套内置模板、主题令牌、变量替换、电商插件块与可视化配制。",
+  "default_locale": "zh_CN",
+  "action": {
+    "default_title": "MailForge 邮件模板",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "activeTab", "scripting", "clipboardWrite"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://inbox.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*", "https://inbox.google.com/*"],
+      "js": ["lib/mailforge.js", "content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/mailforge.js", "icons/icon128.png"],
+      "matches": ["https://mail.google.com/*", "https://inbox.google.com/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
