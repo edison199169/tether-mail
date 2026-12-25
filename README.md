@@ -406,6 +406,33 @@ npm test
 
 库使用 TypeScript 严格模式（继承 [`tsconfig.base.json`](./tsconfig.base.json)），通过 tsup 输出 ESM + CJS + `.d.ts`；Demo 使用 Vite 6 构建，三个 Demo 的生产构建均通过。
 
+## 🚀 CI / CD 与发布
+
+仓库使用 GitHub Actions（[`.github/workflows/`](./.github/workflows/)）：
+
+- **CI**（`ci.yml`）：向 `main` 推送或提 PR 时，在 Node 20 / 22 矩阵上执行 `npm ci → build:libs → test → build:demos → npm pack` 校验。
+- **Release**（`release.yml`）：推送 `v*` 语义化 tag 时自动：
+  1. 校验 tag 版本与全部发布包的 `version` 一致（`scripts/check-versions.mjs`）；
+  2. 构建库、跑测试、构建 Demo；
+  3. 打包 Chrome 扩展为 zip（`scripts/pack-extension.mjs`）；
+  4. 按 `core → plugin-ecommerce / react / vue → 聚合包 tether-mail` 的拓扑顺序发布到 npm，已存在的版本自动跳过，可安全重跑（`scripts/publish-packages.mjs`）；
+  5. 创建 GitHub Release 并附加扩展 zip。
+
+仓库需在 **Settings → Secrets and variables → Actions** 配置 `NPM_TOKEN`（拥有发布权限的 npm Automation/Publish token；亦兼容名为 `NPM_TOKENS` 的 secret）。
+
+发布新版本：
+
+```bash
+# 1. 统一修改 5 个可发布包的 version（根包与 packages/*），更新 CHANGELOG
+# 2. 提交并打 tag
+git commit -am "chore(release): v1.1.0"
+git tag -a v1.1.0 -m "Tether Mail v1.1.0"
+git push origin main && git push origin v1.1.0
+# 3. Release workflow 自动构建、发布 npm 并创建 GitHub Release
+```
+
+> 提示：npm 对新账号的部分新包可能先返回 `0.0.0-stage` 占位（“awaiting a staged release”），真实版本通常在数分钟内处理完成，属正常审核/传播延迟，无需重复发布。
+
 ## 🎨 Demo 导览
 
 - **Vanilla 工作台**（`demos/vanilla`，4180）：功能最全——模板网格、桌面/手机预览、Schema 驱动的全字段检查器（含 list 嵌套增删）、主题色板与圆角/宽度调节、块选中/上移/下移/删除/新增、变量数据编辑、HTML/纯文本视图、复制 HTML、导出 JSON/HTML、跳转 Gmail。
