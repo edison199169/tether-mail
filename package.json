@@ -3,6 +3,16 @@
   "version": "1.0.0",
   "description": "Tether Mail（MailForge）— 可自定义精美 HTML 邮件模板引擎：核心渲染器 + React/Vue/无框架适配 + 插件生态 + Gmail Chrome 扩展",
   "type": "module",
+  "main": "./packages/core/dist/index.cjs",
+  "module": "./packages/core/dist/index.js",
+  "types": "./packages/core/dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./packages/core/dist/index.d.ts",
+      "import": "./packages/core/dist/index.js",
+      "require": "./packages/core/dist/index.cjs"
+    }
+  },
   "license": "MIT",
   "author": "Edison Lu <2486154336@qq.com>",
   "homepage": "https://github.com/edison199169/tether-mail#readme",

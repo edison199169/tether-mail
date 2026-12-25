@@ -6,6 +6,8 @@
 [![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)]()
 [![Tests](https://img.shields.io/badge/tests-9%20passed-success.svg)]()
 
+> **命名说明**：产品/引擎代号为 **MailForge**（代码中的 `MailForge` 类、Chrome 扩展品牌名）；GitHub 仓库与 npm 发行包使用 **Tether Mail / `tether-mail-*`** 命名（仓库 [edison199169/tether-mail](https://github.com/edison199169/tether-mail)）。二者是同一个项目。
+
 ---
 
 ## ✨ 特性
