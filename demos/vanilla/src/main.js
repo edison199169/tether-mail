@@ -1,6 +1,6 @@
 import './styles.css';
-import { MailForge, builtinTemplates, themes } from '@mailforge/core';
-import { ecommercePlugin } from '@mailforge/plugin-ecommerce';
+import { MailForge, builtinTemplates, themes } from 'tether-mail-core';
+import { ecommercePlugin } from 'tether-mail-plugin-ecommerce';
 
 const mf = new MailForge({ plugins: [ecommercePlugin] });
 

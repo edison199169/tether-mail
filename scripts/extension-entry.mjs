@@ -1,2 +1,2 @@
-export * as core from '@mailforge/core';
-export { ecommercePlugin } from '@mailforge/plugin-ecommerce';
+export * as core from 'tether-mail-core';
+export { ecommercePlugin } from 'tether-mail-plugin-ecommerce';

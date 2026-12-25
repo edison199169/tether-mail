@@ -1,5 +1,5 @@
 {
-  "name": "@mailforge/vue",
+  "name": "tether-mail-vue",
   "version": "1.0.0",
   "description": "MailForge Vue 3 适配：MailEmail / MailBlock 组件、插件安装与 SSR renderEmail",
   "type": "module",
@@ -13,13 +13,15 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "license": "MIT",
   "peerDependencies": {
     "vue": "^3.3.0"
   },
   "dependencies": {
-    "@mailforge/core": "*"
+    "tether-mail-core": "*"
   },
   "devDependencies": {
     "tsup": "^8.3.5",
@@ -29,5 +31,19 @@
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --dts --clean --sourcemap --external vue",
     "dev": "tsup src/index.ts --format esm,cjs --dts --watch"
+  },
+  "author": "Edison Lu <2486154336@qq.com>",
+  "homepage": "https://github.com/edison199169/tether-mail#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edison199169/tether-mail.git",
+    "directory": "packages/vue"
+  },
+  "bugs": {
+    "url": "https://github.com/edison199169/tether-mail/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   }
 }

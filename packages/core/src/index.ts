@@ -1,9 +1,9 @@
 /**
- * @mailforge/core —— 框架无关的精美邮件模板引擎
+ * tether-mail-core —— 框架无关的精美邮件模板引擎
  *
  * @example
  * ```ts
- * import { renderEmail, builtinTemplates } from '@mailforge/core';
+ * import { renderEmail, builtinTemplates } from 'tether-mail-core';
  * const tpl = builtinTemplates[0];
  * const result = renderEmail(tpl.document, { data: { code: '123456' } });
  * console.log(result.html, result.text);

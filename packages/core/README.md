@@ -1,4 +1,4 @@
-# @mailforge/core
+# tether-mail-core
 
 框架无关的精美 HTML 邮件模板引擎：主题令牌 + 内容块 DSL + 邮件客户端兼容渲染 + 变量插值 + 插件体系。
 
@@ -10,13 +10,13 @@
 ## 安装
 
 ```bash
-npm install @mailforge/core
+npm install tether-mail-core
 ```
 
 ## 快速使用
 
 ```ts
-import { MailForge, renderEmail, builtinTemplates } from '@mailforge/core';
+import { MailForge, renderEmail, builtinTemplates } from 'tether-mail-core';
 
 const mf = new MailForge(); // 可传 { plugins, blocks, templates }
 const { html, text, subject } = mf.renderTemplate('auth-verify', {
@@ -30,7 +30,7 @@ const result = renderEmail(builtinTemplates[0].document, { data: {} });
 ## 插件
 
 ```ts
-import type { MailForgePlugin, BlockDefinition } from '@mailforge/core';
+import type { MailForgePlugin, BlockDefinition } from 'tether-mail-core';
 
 const plugin: MailForgePlugin = {
   name: 'my-plugin',

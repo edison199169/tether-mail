@@ -1523,7 +1523,7 @@ ${options.trackingHtml ?? ""}
     ]
   });
   var ecommercePlugin = {
-    name: "@mailforge/plugin-ecommerce",
+    name: "tether-mail-plugin-ecommerce",
     version: "1.0.0",
     blocks: [orderSummaryBlock, productGridBlock],
     templates: [abandonedCart]

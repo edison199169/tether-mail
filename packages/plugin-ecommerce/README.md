@@ -1,18 +1,18 @@
-# @mailforge/plugin-ecommerce
+# tether-mail-plugin-ecommerce
 
 MailForge 官方电商插件：订单明细块 `order-summary`、商品推荐网格块 `product-grid`，以及「弃购挽回」模板 `ecommerce-abandoned-cart`。
 
 ## 安装
 
 ```bash
-npm install @mailforge/core @mailforge/plugin-ecommerce
+npm install tether-mail-core tether-mail-plugin-ecommerce
 ```
 
 ## 使用
 
 ```ts
-import { MailForge } from '@mailforge/core';
-import { ecommercePlugin } from '@mailforge/plugin-ecommerce';
+import { MailForge } from 'tether-mail-core';
+import { ecommercePlugin } from 'tether-mail-plugin-ecommerce';
 
 const mf = new MailForge({ plugins: [ecommercePlugin] });
 

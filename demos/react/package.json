@@ -1,5 +1,5 @@
 {
-  "name": "@mailforge/demo-react",
+  "name": "tether-mail-demo-react",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -9,9 +9,9 @@
     "preview": "vite preview --host 127.0.0.1 --port 4181"
   },
   "dependencies": {
-    "@mailforge/core": "*",
-    "@mailforge/plugin-ecommerce": "*",
-    "@mailforge/react": "*",
+    "tether-mail-core": "*",
+    "tether-mail-plugin-ecommerce": "*",
+    "tether-mail-react": "*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

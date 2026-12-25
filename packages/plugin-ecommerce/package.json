@@ -1,5 +1,5 @@
 {
-  "name": "@mailforge/plugin-ecommerce",
+  "name": "tether-mail-plugin-ecommerce",
   "version": "1.0.0",
   "description": "MailForge 电商插件：订单明细、商品推荐网格块与弃购挽回模板",
   "type": "module",
@@ -13,17 +13,33 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "license": "MIT",
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --dts --clean --sourcemap",
     "dev": "tsup src/index.ts --format esm,cjs --dts --watch"
   },
   "dependencies": {
-    "@mailforge/core": "*"
+    "tether-mail-core": "*"
   },
   "devDependencies": {
     "tsup": "^8.3.5",
     "typescript": "^5.7.2"
+  },
+  "author": "Edison Lu <2486154336@qq.com>",
+  "homepage": "https://github.com/edison199169/tether-mail#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edison199169/tether-mail.git",
+    "directory": "packages/plugin-ecommerce"
+  },
+  "bugs": {
+    "url": "https://github.com/edison199169/tether-mail/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   }
 }

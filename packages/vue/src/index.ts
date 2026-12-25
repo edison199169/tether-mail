@@ -1,5 +1,5 @@
 /**
- * @mailforge/vue —— MailForge 的 Vue 3 适配
+ * tether-mail-vue —— MailForge 的 Vue 3 适配
  *
  * 用法：
  *   app.use(MailForgeVue, { plugins: [ecommercePlugin] })
@@ -19,7 +19,7 @@ import {
   type EmailTheme,
   type MailForgePlugin,
   type RenderOptions
-} from '@mailforge/core';
+} from 'tether-mail-core';
 
 export const MAILFORGE_KEY = Symbol('mailforge-registry');
 
@@ -134,5 +134,5 @@ export const MailForgeVue: Plugin = {
   }
 };
 
-export * from '@mailforge/core';
+export * from 'tether-mail-core';
 export default MailForgeVue;

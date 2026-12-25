@@ -1,6 +1,6 @@
 import { createApp, reactive, ref, computed, watch } from 'vue';
-import { MailForge, MailEmail, renderEmail } from '@mailforge/vue';
-import { ecommercePlugin } from '@mailforge/plugin-ecommerce';
+import { MailForge, MailEmail, renderEmail } from 'tether-mail-vue';
+import { ecommercePlugin } from 'tether-mail-plugin-ecommerce';
 import './styles.css';
 
 const mf = new MailForge({ plugins: [ecommercePlugin] });

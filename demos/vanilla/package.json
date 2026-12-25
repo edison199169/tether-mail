@@ -1,5 +1,5 @@
 {
-  "name": "@mailforge/demo-vanilla",
+  "name": "tether-mail-demo-vanilla",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -9,8 +9,8 @@
     "preview": "vite preview --host 127.0.0.1 --port 4180"
   },
   "dependencies": {
-    "@mailforge/core": "*",
-    "@mailforge/plugin-ecommerce": "*"
+    "tether-mail-core": "*",
+    "tether-mail-plugin-ecommerce": "*"
   },
   "devDependencies": {
     "vite": "^6.0.7"

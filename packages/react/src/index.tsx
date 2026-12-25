@@ -1,5 +1,5 @@
 /**
- * @mailforge/react —— MailForge 的 React 适配
+ * tether-mail-react —— MailForge 的 React 适配
  *
  * 三种用法：
  * 1. <MailEmail document={doc} data={data} />  客户端直接渲染完整邮件（iframe 友好）
@@ -7,7 +7,7 @@
  * 3. renderEmail(doc, opts)                     SSR/Node 输出完整 HTML 字符串
  *
  * 另外导出语义化邮件组件（Column/Row/Button/HtmlBlock），
- * 它们与 @mailforge/core 输出相同的邮件安全 table 结构。
+ * 它们与 tether-mail-core 输出相同的邮件安全 table 结构。
  */
 import React, { useMemo } from 'react';
 import {
@@ -21,7 +21,7 @@ import {
   type RenderResult,
   type EmailTheme,
   type MailForgePlugin
-} from '@mailforge/core';
+} from 'tether-mail-core';
 
 export interface MailEmailProps {
   document: EmailDocument;
@@ -225,4 +225,4 @@ export function MailButton({ href, children, theme, align = 'center', full }: Ma
   );
 }
 
-export * from '@mailforge/core';
+export * from 'tether-mail-core';

@@ -1,25 +1,45 @@
 {
-  "name": "mailforge",
+  "name": "tether-mail",
   "version": "1.0.0",
-  "private": true,
-  "description": "MailForge — 可自定义精美 HTML 邮件模板引擎：核心渲染器 + React/Vue/无框架适配 + 插件生态 + Gmail Chrome 扩展",
+  "description": "Tether Mail（MailForge）— 可自定义精美 HTML 邮件模板引擎：核心渲染器 + React/Vue/无框架适配 + 插件生态 + Gmail Chrome 扩展",
   "type": "module",
+  "license": "MIT",
+  "author": "Edison Lu <2486154336@qq.com>",
+  "homepage": "https://github.com/edison199169/tether-mail#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edison199169/tether-mail.git"
+  },
+  "bugs": {
+    "url": "https://github.com/edison199169/tether-mail/issues"
+  },
+  "keywords": ["email", "email-templates", "html-email", "responsive-email", "gmail-extension", "template-engine", "mailforge", "tether-mail"],
   "workspaces": [
     "packages/*",
     "demos/*"
   ],
+  "files": [
+    "packages",
+    "extension",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "scripts": {
-    "build:libs": "npm run build -w @mailforge/core && npm run build -w @mailforge/plugin-ecommerce && npm run build -w @mailforge/react && npm run build -w @mailforge/vue && node scripts/sync-extension-lib.mjs",
-    "build:demos": "npm run build -w @mailforge/demo-vanilla && npm run build -w @mailforge/demo-react && npm run build -w @mailforge/demo-vue",
+    "build:libs": "npm run build -w tether-mail-core && npm run build -w tether-mail-plugin-ecommerce && npm run build -w tether-mail-react && npm run build -w tether-mail-vue && node scripts/sync-extension-lib.mjs",
+    "build:demos": "npm run build -w tether-mail-demo-vanilla && npm run build -w tether-mail-demo-react && npm run build -w tether-mail-demo-vue",
     "build": "npm run build:libs && npm run build:demos",
     "test": "vitest run",
     "test:watch": "vitest",
-    "dev:vanilla": "npm run dev -w @mailforge/demo-vanilla",
-    "dev:react": "npm run dev -w @mailforge/demo-react",
-    "dev:vue": "npm run dev -w @mailforge/demo-vue",
-    "preview:vanilla": "npm run preview -w @mailforge/demo-vanilla",
-    "preview:react": "npm run preview -w @mailforge/demo-react",
-    "preview:vue": "npm run preview -w @mailforge/demo-vue"
+    "dev:vanilla": "npm run dev -w tether-mail-demo-vanilla",
+    "dev:react": "npm run dev -w tether-mail-demo-react",
+    "dev:vue": "npm run dev -w tether-mail-demo-vue",
+    "preview:vanilla": "npm run preview -w tether-mail-demo-vanilla",
+    "preview:react": "npm run preview -w tether-mail-demo-react",
+    "preview:vue": "npm run preview -w tether-mail-demo-vue"
   },
   "devDependencies": {
     "@types/react": "^18.3.18",

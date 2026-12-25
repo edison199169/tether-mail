@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import { MailEmail, MailForge } from '@mailforge/react';
-import { ecommercePlugin } from '@mailforge/plugin-ecommerce';
+import { MailEmail, MailForge } from 'tether-mail-react';
+import { ecommercePlugin } from 'tether-mail-plugin-ecommerce';
 import './styles.css';
 
 const mf = new MailForge({ plugins: [ecommercePlugin] });

@@ -1,5 +1,5 @@
-import type { BlockDefinition, EmailTemplate, MailForgePlugin } from '@mailforge/core';
-import { createTemplate, block, themes } from '@mailforge/core';
+import type { BlockDefinition, EmailTemplate, MailForgePlugin } from 'tether-mail-core';
+import { createTemplate, block, themes } from 'tether-mail-core';
 
 export interface OrderItem {
   image?: string;
@@ -227,7 +227,7 @@ const abandonedCart: EmailTemplate = createTemplate({
 });
 
 export const ecommercePlugin: MailForgePlugin = {
-  name: '@mailforge/plugin-ecommerce',
+  name: 'tether-mail-plugin-ecommerce',
   version: '1.0.0',
   blocks: [orderSummaryBlock, productGridBlock],
   templates: [abandonedCart]

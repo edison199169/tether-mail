@@ -8,8 +8,8 @@ import {
   escapeHtml,
   createRegistry,
   type EmailDocument
-} from '@mailforge/core';
-import { ecommercePlugin } from '@mailforge/plugin-ecommerce';
+} from 'tether-mail-core';
+import { ecommercePlugin } from 'tether-mail-plugin-ecommerce';
 
 describe('interpolate', () => {
   it('替换普通变量并做 HTML 转义', () => {

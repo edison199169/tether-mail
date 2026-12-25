@@ -24,7 +24,7 @@
 
 ```mermaid
 flowchart TB
-    subgraph Core["@mailforge/core（框架无关渲染引擎）"]
+    subgraph Core["tether-mail-core（框架无关渲染引擎）"]
         T[主题令牌 Theme] --> R[renderDocument 邮件 HTML 骨架]
         D[EmailDocument 块 DSL] --> REG[BlockRegistry]
         REG --> B[13 内置块]
@@ -35,10 +35,10 @@ flowchart TB
         R --> H[html + text + subject]
     end
 
-    PLG[@mailforge/plugin-ecommerce<br/>2 块 + 弃购模板] --> REG
+    PLG[tether-mail-plugin-ecommerce<br/>2 块 + 弃购模板] --> REG
 
-    H --> R1[@mailforge/react<br/>MailEmail / MailBlock / SSR]
-    H --> V1[@mailforge/vue<br/>MailEmail / MailBlock / 插件]
+    H --> R1[tether-mail-react<br/>MailEmail / MailBlock / SSR]
+    H --> V1[tether-mail-vue<br/>MailEmail / MailBlock / 插件]
     H --> W[无框架 Vanilla Demo<br/>可视化工作台]
     H --> E[Chrome MV3 扩展<br/>Gmail 插入]
 ```
@@ -48,10 +48,10 @@ flowchart TB
 ```text
 Email Lib/
 ├─ packages/
-│  ├─ core/                 # @mailforge/core 渲染引擎、块、模板、主题、插件契约
-│  ├─ plugin-ecommerce/     # @mailforge/plugin-ecommerce 电商插件（官方插件样板）
-│  ├─ react/                # @mailforge/react React 17/18 适配
-│  └─ vue/                  # @mailforge/vue Vue 3 适配
+│  ├─ core/                 # tether-mail-core 渲染引擎、块、模板、主题、插件契约
+│  ├─ plugin-ecommerce/     # tether-mail-plugin-ecommerce 电商插件（官方插件样板）
+│  ├─ react/                # tether-mail-react React 17/18 适配
+│  └─ vue/                  # tether-mail-vue Vue 3 适配
 ├─ demos/
 │  ├─ vanilla/              # 无框架可视化邮件工作台（端口 4180，功能最全）
 │  ├─ react/                # React 版 Demo（4181）
@@ -97,26 +97,28 @@ npm run dev:vue       # http://127.0.0.1:4182
 | `npm run preview:vanilla`（react/vue） | 预览 Demo 的生产构建 |
 | `node scripts/sync-extension-lib.mjs` | 单独重新打包扩展用的 `extension/lib/mailforge.js` |
 
-> ⚠️ **修改 core / 插件源码后**，由于 workspace 包的 `exports` 指向 `dist`，需要重新执行 `npm run build:libs`（或对应包的 `npm run build -w @mailforge/core`），测试与 Demo 才能看到改动。
+> ⚠️ **修改 core / 插件源码后**，由于 workspace 包的 `exports` 指向 `dist`，需要重新执行 `npm run build:libs`（或对应包的 `npm run build -w tether-mail-core`），测试与 Demo 才能看到改动。
 
 ## 📦 在自己的项目中使用
 
-当前仓库为 monorepo，可直接引用 workspace 包；发布到 npm 后安装方式如下（包名已在 `package.json` 中定义）：
+包已发布到 npm（无 scope 命名，与仓库 [edison199169/tether-mail](https://github.com/edison199169/tether-mail) 一致）；在本 monorepo 内则通过 npm workspaces 直接软链：
 
 ```bash
-npm install @mailforge/core
+npm install tether-mail-core
 # 可选框架适配
-npm install @mailforge/react      # React 17/18
-npm install @mailforge/vue        # Vue 3
+npm install tether-mail-react      # React 17/18
+npm install tether-mail-vue        # Vue 3
 # 可选电商插件
-npm install @mailforge/plugin-ecommerce
+npm install tether-mail-plugin-ecommerce
 ```
+
+也可安装聚合包 `tether-mail`（包含本仓库全部源码与扩展资源）。各包之间的依赖关系：`tether-mail-react` / `tether-mail-vue` / `tether-mail-plugin-ecommerce` 都依赖 `tether-mail-core`。
 
 ### 1. 纯 TypeScript / Node / 任意框架
 
 ```ts
-import { MailForge, builtinTemplates } from '@mailforge/core';
-import { ecommercePlugin } from '@mailforge/plugin-ecommerce';
+import { MailForge, builtinTemplates } from 'tether-mail-core';
+import { ecommercePlugin } from 'tether-mail-plugin-ecommerce';
 
 // 推荐：实例化一次，注册插件（自定义块 + 插件模板）
 const mf = new MailForge({ plugins: [ecommercePlugin] });
@@ -138,15 +140,15 @@ result.text;    // 自动生成的纯文本版本
 result.subject; // 插值后的邮件主题
 
 // 方式 B：一步渲染任意 EmailDocument
-import { renderEmail } from '@mailforge/core';
+import { renderEmail } from 'tether-mail-core';
 const { html } = renderEmail(myDocument, { data: { name: 'Ada' }, minify: true });
 ```
 
 ### 2. React
 
 ```tsx
-import { MailEmail } from '@mailforge/react';
-import { ecommercePlugin } from '@mailforge/plugin-ecommerce';
+import { MailEmail } from 'tether-mail-react';
+import { ecommercePlugin } from 'tether-mail-plugin-ecommerce';
 
 export function VerifyEmail({ doc, data }) {
   return (
@@ -164,7 +166,7 @@ export function VerifyEmail({ doc, data }) {
 SSR / 只取 HTML 字符串：
 
 ```tsx
-import { renderEmail } from '@mailforge/react';
+import { renderEmail } from 'tether-mail-react';
 const { html, text } = renderEmail(doc, { data });
 ```
 
@@ -174,8 +176,8 @@ React 包还导出邮件原语组件 `HtmlBlock / Row / Column / EmailTable / Ma
 
 ```vue
 <script setup>
-import { MailEmail } from '@mailforge/vue';
-import { ecommercePlugin } from '@mailforge/plugin-ecommerce';
+import { MailEmail } from 'tether-mail-vue';
+import { ecommercePlugin } from 'tether-mail-plugin-ecommerce';
 
 const doc = /* EmailDocument */;
 const data = { user_name: '小明' };
@@ -190,8 +192,8 @@ const data = { user_name: '小明' };
 
 ```ts
 import { createApp } from 'vue';
-import { MailForgeVue } from '@mailforge/vue';
-import { ecommercePlugin } from '@mailforge/plugin-ecommerce';
+import { MailForgeVue } from 'tether-mail-vue';
+import { ecommercePlugin } from 'tether-mail-plugin-ecommerce';
 import App from './App.vue';
 
 createApp(App)
@@ -247,7 +249,7 @@ interface EmailBlock {
 | `contentWidth` | 内容最大宽度（默认 600） |
 
 ```ts
-import { themes } from '@mailforge/core';
+import { themes } from 'tether-mail-core';
 const myTheme = { ...themes.ocean, brand: '#0ea5e9', radius: 18 };
 ```
 
@@ -282,7 +284,7 @@ const myTheme = { ...themes.ocean, brand: '#0ea5e9', radius: 18 };
 插件是一个对象，可以携带自定义块、模板、主题与安装钩子。完整范例见 [`packages/plugin-ecommerce/src/index.ts`](./packages/plugin-ecommerce/src/index.ts)。
 
 ```ts
-import type { MailForgePlugin, BlockDefinition } from '@mailforge/core';
+import type { MailForgePlugin, BlockDefinition } from 'tether-mail-core';
 
 const countdownBlock: BlockDefinition<{ title: string; seconds: number }> = {
   type: 'countdown',
@@ -328,7 +330,7 @@ mf.templates.find(t => t.source);  // 插件模板排在内置模板之前
 ### 自定义模板
 
 ```ts
-import { createTemplate, createDocument, block, themes } from '@mailforge/core';
+import { createTemplate, createDocument, block, themes } from 'tether-mail-core';
 
 const tpl = createTemplate({
   id: 'my-welcome',
@@ -420,7 +422,7 @@ npm test
 - [ ] 模板 JSON 的导入 / 导出与 CLI 渲染（`mailforge render tpl.json`）
 - [ ] 更多插件：倒计时、评价星级、日历邀请（`.ics`）、AMP 邮件组件
 - [ ] 拖拽式块排序画布与撤销/重做
-- [ ] 发布 `@mailforge/*` 到 npm 并补充各包独立 README
+- [x] 发布 `tether-mail-core / -react / -vue / -plugin-ecommerce` 到 npm（v1.0.0）并补充各包独立 README
 
 ## 📄 License
 

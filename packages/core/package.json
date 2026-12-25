@@ -1,5 +1,5 @@
 {
-  "name": "@mailforge/core",
+  "name": "tether-mail-core",
   "version": "1.0.0",
   "description": "MailForge 核心：框架无关的精美邮件模板引擎（主题令牌 + 块 DSL + 全客户端兼容渲染 + 插件体系）",
   "type": "module",
@@ -13,7 +13,10 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "sideEffects": false,
   "license": "MIT",
   "scripts": {
@@ -24,5 +27,27 @@
     "tsup": "^8.3.5",
     "typescript": "^5.7.2"
   },
-  "keywords": ["email", "email-templates", "html-email", "responsive-email", "gmail-extension", "template-engine", "mailforge"]
+  "keywords": [
+    "email",
+    "email-templates",
+    "html-email",
+    "responsive-email",
+    "gmail-extension",
+    "template-engine",
+    "mailforge"
+  ],
+  "author": "Edison Lu <2486154336@qq.com>",
+  "homepage": "https://github.com/edison199169/tether-mail#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edison199169/tether-mail.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/edison199169/tether-mail/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  }
 }

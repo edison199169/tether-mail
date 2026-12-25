@@ -1,21 +1,21 @@
-# @mailforge/vue
+# tether-mail-vue
 
 MailForge 的 Vue 3 适配：`MailEmail` / `MailBlock` 组件、插件安装函数与 SSR `renderEmail`。
 
 ## 安装
 
 ```bash
-npm install @mailforge/core @mailforge/vue
+npm install tether-mail-core tether-mail-vue
 # 可选：电商插件
-npm install @mailforge/plugin-ecommerce
+npm install tether-mail-plugin-ecommerce
 ```
 
 ## 使用
 
 ```vue
 <script setup>
-import { MailEmail } from '@mailforge/vue';
-import { ecommercePlugin } from '@mailforge/plugin-ecommerce';
+import { MailEmail } from 'tether-mail-vue';
+import { ecommercePlugin } from 'tether-mail-plugin-ecommerce';
 </script>
 
 <template>
@@ -27,8 +27,8 @@ import { ecommercePlugin } from '@mailforge/plugin-ecommerce';
 
 ```ts
 import { createApp } from 'vue';
-import { MailForgeVue } from '@mailforge/vue';
-import { ecommercePlugin } from '@mailforge/plugin-ecommerce';
+import { MailForgeVue } from 'tether-mail-vue';
+import { ecommercePlugin } from 'tether-mail-plugin-ecommerce';
 
 createApp(App).use(MailForgeVue, { plugins: [ecommercePlugin] }).mount('#app');
 ```
@@ -36,7 +36,7 @@ createApp(App).use(MailForgeVue, { plugins: [ecommercePlugin] }).mount('#app');
 SSR / 纯字符串：
 
 ```ts
-import { renderEmail } from '@mailforge/vue';
+import { renderEmail } from 'tether-mail-vue';
 const { html, text } = renderEmail(doc, { data });
 ```
 

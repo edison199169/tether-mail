@@ -1,20 +1,20 @@
-# @mailforge/react
+# tether-mail-react
 
 MailForge 的 React 适配（支持 React 17 / 18）：完整邮件组件、沙箱预览、块渲染器与 SSR `renderEmail`。
 
 ## 安装
 
 ```bash
-npm install @mailforge/core @mailforge/react
+npm install tether-mail-core tether-mail-react
 # 可选：电商插件
-npm install @mailforge/plugin-ecommerce
+npm install tether-mail-plugin-ecommerce
 ```
 
 ## 使用
 
 ```tsx
-import { MailEmail, renderEmail } from '@mailforge/react';
-import { ecommercePlugin } from '@mailforge/plugin-ecommerce';
+import { MailEmail, renderEmail } from 'tether-mail-react';
+import { ecommercePlugin } from 'tether-mail-plugin-ecommerce';
 
 // 直接内联渲染（SSR 安全）
 <MailEmail document={doc} data={data} plugins={[ecommercePlugin]} />

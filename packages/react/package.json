@@ -1,5 +1,5 @@
 {
-  "name": "@mailforge/react",
+  "name": "tether-mail-react",
   "version": "1.0.0",
   "description": "MailForge React 适配：邮件组件、JSON 文档渲染器与 SSR renderEmail",
   "type": "module",
@@ -13,14 +13,16 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "license": "MIT",
   "peerDependencies": {
     "react": ">=17",
     "react-dom": ">=17"
   },
   "dependencies": {
-    "@mailforge/core": "*"
+    "tether-mail-core": "*"
   },
   "devDependencies": {
     "@types/react": "^18.3.18",
@@ -33,5 +35,19 @@
   "scripts": {
     "build": "tsup src/index.tsx --format esm,cjs --dts --clean --sourcemap --external react --external react-dom --external react/jsx-runtime",
     "dev": "tsup src/index.tsx --format esm,cjs --dts --watch"
+  },
+  "author": "Edison Lu <2486154336@qq.com>",
+  "homepage": "https://github.com/edison199169/tether-mail#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edison199169/tether-mail.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/edison199169/tether-mail/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   }
 }
