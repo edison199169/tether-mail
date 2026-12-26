@@ -47,3 +47,7 @@ coverage/
 tmp/
 temp/
 *.tmp
+
+# 公众号文章与配图（本地物料，不提交）
+article-assets/
+
